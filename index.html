@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jae Min Yoon — Bioinformatics &amp; Computational Biology</title>
+    <meta
+      name="description"
+      content="Jae Min Yoon’s research on single-cell perturbations, reproducible sequencing workflows and pharmacokinetic modeling at the intersection of bioinformatics and pharmaceutical sciences."
+    />
+    <meta property="og:title" content="Jae Min Yoon — Computational Biology" />
+    <meta
+      property="og:description"
+      content="Single-cell perturbation modeling, sequencing workflows and pharmacokinetics. Five research projects, with code and results."
+    />
+    <meta name="theme-color" content="#fafaf7" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <nav aria-label="Main" id="nav">
+        <a href="#research">Projects</a><a href="#preprint">Preprint</a><a href="#about">About</a>
+      </nav>
+      <a class="github-link" href="https://github.com/jam-sudo"
+        ><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.1.8-.25.8-.56v-2.16c-3.25.7-3.93-1.38-3.93-1.38-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.41.98.1-.76.41-1.28.74-1.57-2.6-.3-5.32-1.3-5.32-5.78 0-1.28.46-2.32 1.2-3.14-.12-.3-.52-1.5.12-3.1 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.8.12 3.1.75.82 1.2 1.86 1.2 3.14 0 4.49-2.73 5.48-5.33 5.77.42.37.79 1.07.79 2.17v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+          /></svg
+        >GitHub
+        <svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 19 19 5M5 5h14v14" /></svg
+      ></a>
+      <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" hidden>
+        <svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 8h20M2 16h20" /></svg
+        ><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </svg>
+      </button>
+    </header>
+    <main class="wrap" id="main">
+      <section class="hero" aria-label="Introduction">
+        <div class="intro">
+          <h1>Jae Min Yoon<span>.</span></h1>
+          <p>
+            I’m a master’s student in bioinformatics at Northeastern University. My main interests
+            are single-cell genomics and pharmacokinetics.
+          </p>
+
+          <div class="actions">
+            <a class="primary" href="#research"
+              >View projects
+              <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+            <a class="out" href="https://www.linkedin.com/in/jae-min-yoon-b14491408"
+              >LinkedIn<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" /></svg></a
+            ><a class="out" href="https://orcid.org/0009-0008-3184-929X"
+              >ORCID<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="illustration" aria-hidden="true">
+          <img src="assets/cell.webp" width="580" height="490" alt="" fetchpriority="high" />
+          <svg viewBox="0 0 580 490" fill="none">
+            <circle cx="290" cy="245" r="220" stroke-dasharray="2 6" />
+            <path d="M70 237v16m-8-8h16M510 237v16m-8-8h16M282 25h16m-8-8v16M282 465h16m-8-8v16" />
+            <path d="M82 70h14m-7-7v14m396 343h14m-7-7v14M74 399h12m-6-6v12M486 89h12m-6-6v12" />
+          </svg>
+        </div>
+      </section>
+      <section id="research" aria-labelledby="projects-title">
+        <div class="contents">
+          <h2 id="projects-title">Project notes</h2>
+          <div class="jump" role="navigation" aria-label="Jump to a project">
+            <a href="#vcc">VCC 2026</a><a href="#pipeline">NGSpipeline</a
+            ><a href="#depmap">DepMap</a><a href="#alive">ALIVE</a><a href="#sisyphus">Sisyphus</a>
+          </div>
+        </div>
+
+        <article id="vcc" aria-labelledby="vcc-title">
+          <div class="project">
+            <img loading="lazy" src="assets/vcc.webp" alt="" width="420" height="228" />
+            <span class="eyebrow">Project 01</span>
+            <h3 id="vcc-title">Virtual Cell Challenge 2026</h3>
+            <div class="tools">Python · CRISPRi · Single-cell RNA-seq</div>
+          </div>
+          <div class="reading">
+            <h4 class="question">
+              How much can I learn about a new cell line from its control cells?
+            </h4>
+            <p>
+              I entered the challenge on my own. For each of three unfamiliar cell lines, I had RNA
+              counts from 18,400 control cells and a list of 300 genes. For each knockdown, I had to
+              predict RNA counts for 400 cells.
+            </p>
+            <p>
+              I started with a model that only used the control cells. It gave every knockdown the
+              same expected response and scored −0.2696 on validation. For my final model, P50, I
+              estimated the effect of each knockdown from public screens in other cell lines and
+              used the new line’s controls to estimate its baseline expression.
+            </p>
+            <h4>Which change helped?</h4>
+            <p>
+              In one validation run, I changed only how I estimated the baseline. Pooling the RNA
+              counts across control cells raised the score by 0.0161. A later submission made a
+              bigger gain, from 0.1471 to 0.1822, but I had changed both the cell generator and the
+              regression model. I couldn’t tell how much each contributed.
+            </p>
+            <p>
+              Two days before the deadline, I tested a possible replacement for P50. It improved the
+              average score, but the gain came from CD4 T cells. K562 did worse on both draws, and
+              I’d used a different cell generator for the test. I kept P50.
+            </p>
+            <figure>
+              <strong>How my final submission scored</strong>
+              <div class="bars">
+                <div class="bar">
+                  <span>Target ranking</span>
+                  <div><i style="left: 5%; width: 91.442%"></i></div>
+                  <b>0.7034</b>
+                </div>
+                <div class="bar">
+                  <span>Direction reach</span>
+                  <div><i style="left: 5%; width: 18.655%"></i></div>
+                  <b>0.1435</b>
+                </div>
+                <div class="bar">
+                  <span>Fold-change accuracy</span>
+                  <div><i style="left: 5%; width: 17.082%"></i></div>
+                  <b>0.1314</b>
+                </div>
+                <div class="bar">
+                  <span>Pooled expression</span>
+                  <div><i style="left: 5%; width: 16.289%"></i></div>
+                  <b>0.1253</b>
+                </div>
+                <div class="bar">
+                  <span>Direction fidelity</span>
+                  <div><i style="left: 5%; width: 1.755%"></i></div>
+                  <b>0.0135</b>
+                </div>
+                <div class="bar">
+                  <span>DE overlap</span>
+                  <div><i style="left: 2.387%; width: 2.613%"></i></div>
+                  <b>−0.0201</b>
+                </div>
+              </div>
+              <figcaption>
+                The six scaled scores for P50. The zero reference is the cell line’s average
+                response to knockdown. DE means differential expression.
+              </figcaption>
+            </figure>
+            <p>
+              I finished <strong>177th of 807 teams</strong> with a final score of 0.1828. P50 was
+              much better at telling knockdowns apart than at identifying which genes changed
+              expression. If I repeated the challenge, I’d compare the predicted and measured gene
+              lists each time I changed the model.
+            </p>
+            <div class="links">
+              <a class="out" href="https://jam-sudo.github.io/vcc2026-writeup/"
+                >Competition write-up<svg
+                  class="icon external"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></a
+              ><a class="out" href="https://github.com/jam-sudo/vcc2026-writeup/blob/main/p50.py"
+                >Python example<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+        <article id="pipeline" aria-labelledby="pipeline-title">
+          <div class="project">
+            <img loading="lazy" src="assets/pipeline.webp" alt="" width="420" height="228" />
+            <span class="eyebrow">Project 02</span>
+            <h3 id="pipeline-title">NGSpipeline</h3>
+            <div class="tools">Nextflow DSL2 · nf-core · SLURM</div>
+          </div>
+          <div class="reading">
+            <h4 class="question">
+              Could I recover the published guide assignments from raw reads?
+            </h4>
+            <p>
+              In a Perturb-seq experiment, the guide assigned to a cell tells me which gene the
+              experiment targeted. I wanted to see how closely I could reproduce those assignments
+              before using the data for modeling.
+            </p>
+            <p>
+              I built a Nextflow workflow that counts gene expression and guide reads, assigns
+              guides to cells and writes both into an AnnData file. I tested it on the 12 sample
+              groups in the Replogle K562 essential-gene screen.
+            </p>
+            <figure>
+              <table>
+                <caption>
+                  What I checked against the published calls
+                </caption>
+                <tbody>
+                  <tr>
+                    <th scope="row">Agreement across the 12 groups</th>
+                    <td>95.3–96.3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Reference cells recovered in lane 4</th>
+                    <td>3,681 of 3,681</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Matching assignments in those cells</th>
+                    <td>96.0%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <figcaption>
+                I used a minimum of five unique molecular identifiers (UMIs) and a 3:1 ratio between
+                the two highest guide counts. The current default is ten UMIs. I haven’t repeated
+                the comparison at that setting.
+              </figcaption>
+            </figure>
+            <h4>What the agreement rate leaves out</h4>
+            <p>
+              The pipeline kept 7,132 cells in lane 4, almost twice as many as the reference table.
+              The 96.0% figure covers only the 3,681 cells in that table. I had no published calls
+              to check for the extra cells.
+            </p>
+            <p>
+              I also compared the same lane’s output across local Docker, a single SLURM job with
+              Singularity and a 12-sample SLURM run. All three files had the same SHA-256 checksum.
+              The pooled run produced 104,551 cells, which I could load directly into ALIVE.
+            </p>
+            <div class="links">
+              <a class="out" href="https://github.com/jam-sudo/NGSpipeline"
+                >Pipeline code<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></a
+              ><a class="out" href="https://github.com/jam-sudo/NGSpipeline#validation"
+                >Validation records<svg
+                  class="icon external"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></a
+              ><a class="out" href="https://doi.org/10.5281/zenodo.23933776"
+                >Zenodo<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+        <article id="depmap" aria-labelledby="depmap-title">
+          <div class="project">
+            <img loading="lazy" src="assets/depmap.webp" alt="" width="420" height="228" />
+            <span class="eyebrow">Project 03</span>
+            <h3 id="depmap-title">Perturb-seq × DepMap</h3>
+            <div class="tools">R · edgeR · Python</div>
+          </div>
+          <div class="reading">
+            <h4 class="question">
+              Do cells show a larger response when they depend more on the targeted gene?
+            </h4>
+            <p>
+              I matched 8,476 gene knockdowns from the Replogle K562 screen to knockout measurements
+              from DepMap. I wanted to know whether changes in RNA expression tell us which genes a
+              cell needs for growth. I wrote down my hypotheses and decision rules before
+              downloading the data.
+            </p>
+            <p>
+              Genes with stronger dependency tended to produce larger responses when knocked down
+              (Spearman ρ = −0.200). The colors in the plot show why I had to be careful with that
+              result.
+            </p>
+            <figure>
+              <strong>Gene expression changes in K562 cells</strong>
+              <div class="axis">Response norm · log scale</div>
+              <div class="scatter">
+                <img
+                  width="1200"
+                  height="600"
+                  loading="lazy"
+                  src="assets/k562.png"
+                  alt="Scatterplot of 8,476 targets. Larger responses tend to occur at more negative gene effects. Targets with fewer cells cluster at larger response norms."
+                />
+                <div class="yaxis">
+                  <span>160</span><span>80</span><span>40</span><span>20</span><span>10</span
+                  ><span>5</span>
+                </div>
+                <div class="xaxis">
+                  <span>−4</span><span>−3</span><span>−2</span><span>−1</span><span>0</span
+                  ><span>1</span>
+                </div>
+              </div>
+              <div class="axis center">DepMap gene effect</div>
+              <div class="legend">
+                Cells per target <span>25–99</span><span>100–399</span><span>400+</span>
+              </div>
+              <figcaption>
+                Each point represents one of 8,476 knockdown targets. More negative gene effects
+                indicate stronger dependency. Response norm is the Euclidean length of the vector of
+                log₂ fold changes.
+              </figcaption>
+            </figure>
+            <h4>Cell count changed the interpretation</h4>
+            <p>
+              Targets with fewer cells tended to have larger measured responses. Sampling noise
+              alone can inflate this measure. For the 6,457 targets with measurable knockdown, I
+              adjusted for cell count, baseline expression and knockdown strength. The partial
+              correlation was −0.358 (95% CI −0.378 to −0.337). A separate, post hoc noise
+              correction gave −0.260 across 6,426 targets.
+            </p>
+            <p>
+              I also compared the responses to the same knockdown in K562 and RPE1. I had specified
+              that at least half of the shared targets should exceed the 95th percentile for random
+              pairs. Only 225 of 638 targets (35.3%) cleared that cutoff.
+            </p>
+            <div class="links">
+              <a class="out" href="https://github.com/jam-sudo/perturbseq-de-depmap"
+                >Analysis code<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></a
+              ><a
+                class="out"
+                href="https://github.com/jam-sudo/perturbseq-de-depmap/blob/master/PREREGISTRATION.md"
+                >Preregistration<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></a
+              ><a
+                class="out"
+                href="https://github.com/jam-sudo/perturbseq-de-depmap/blob/master/results/dependency/targets.tsv"
+                >Plot data<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+        <article id="alive" aria-labelledby="alive-title">
+          <div class="project">
+            <img loading="lazy" src="assets/alive.webp" alt="" width="510" height="228" />
+            <span class="eyebrow">Project 04</span>
+            <h3 id="alive-title">ALIVE</h3>
+            <div class="tools">Python · Split conformal prediction</div>
+          </div>
+          <div class="reading">
+            <h4 class="question">Can I tell which predictions to trust?</h4>
+            <p>
+              Suppose a model gives me a predicted response to a gene knockdown and an upper bound
+              on its error. I might keep the predictions with the smallest bounds. Would that
+              actually help me choose better predictions?
+            </p>
+            <p>
+              I tested this idea on the Replogle K562 Perturb-seq data. I used split conformal
+              prediction to calibrate an error bound, then used the estimated error to decide which
+              predictions to accept. I preregistered the evaluation, set aside the final group of
+              examples and scored it once.
+            </p>
+            <figure>
+              <strong>Two checks on the same held-out group</strong>
+              <div class="checks">
+                <div>
+                  <h5>Coverage</h5>
+                  <p>The error bound covered the target proportion of cases.</p>
+                </div>
+                <div>
+                  <h5>Selection</h5>
+                  <p>My rule for choosing predictions didn’t outperform the comparison rules.</p>
+                </div>
+              </div>
+            </figure>
+            <p>
+              A very wide bound could cover almost every case and still tell me little about which
+              prediction to keep. That’s why I evaluated the selection rule separately.
+            </p>
+            <p>
+              I’m now looking at a related question in the Norman K562 CRISPRa data, where the
+              experiment can activate two genes together.
+            </p>
+          </div>
+        </article>
+        <article id="sisyphus" aria-labelledby="sisyphus-title">
+          <div class="project">
+            <img loading="lazy" src="assets/sisyphus.webp" alt="" width="510" height="228" />
+            <span class="eyebrow">Project 05</span>
+            <h3 id="sisyphus-title">Sisyphus</h3>
+            <div class="tools">Python · Pharmacokinetics · ODEs</div>
+          </div>
+          <div class="reading">
+            <h4 class="question">
+              Does a model of the body help predict peak drug concentrations?
+            </h4>
+            <p>
+              I wanted to see how far I could get with two inputs, the structure of a molecule and
+              the dose taken by mouth. The quantity I tried to predict was the highest concentration
+              the drug reaches in plasma.
+            </p>
+            <p>
+              I built a physiologically based pharmacokinetic model with 34 compartments. I
+              represented organs and blood pools as nodes in a graph and processes such as
+              absorption and blood flow as connections. The program turns that graph into
+              differential equations. I can change how two compartments connect without rewriting
+              the solver.
+            </p>
+            <p>
+              I combined the simulation with predictions from machine learning models and compared
+              the three approaches against measured peak concentrations.
+            </p>
+            <figure>
+              <table>
+                <caption>
+                  Development results for 73 compounds
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">AAFE</th>
+                    <th scope="col">Within twofold</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Simulation alone</th>
+                    <td>4.259</td>
+                    <td>34.2%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Machine learning alone</th>
+                    <td>2.786</td>
+                    <td>42.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Combined model</th>
+                    <td>2.543</td>
+                    <td>45.2%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <figcaption>
+                Lower average absolute fold error (AAFE) is better. The last column shows the
+                percentage of predictions between half and twice the measured value. These results
+                use a newer model and reference set than the preprint.
+              </figcaption>
+            </figure>
+            <h4>How much confidence do I have in the difference?</h4>
+            <p>
+              The combined model had the lowest error here. But the paired bootstrap interval for
+              its error ratio against machine learning alone included 1 (95% CI 0.816–1.047). I also
+              used this dataset repeatedly to choose between model versions. I’d need a fresh set of
+              compounds to tell whether the combination helps on new drugs.
+            </p>
+            <div class="links">
+              <a class="out" href="https://github.com/jam-sudo/Sisyphus"
+                >Model code<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></a
+              ><a class="out" href="https://github.com/jam-sudo/Sisyphus#evidence"
+                >Benchmark details<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></a
+              ><a class="out" href="https://doi.org/10.26434/chemrxiv.15004452/v1"
+                >ChemRxiv preprint<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="preprint" class="split">
+        <h2>Preprint</h2>
+        <div>
+          <div class="eyebrow">
+            <svg class="icon paper" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4" />
+            </svg>
+            ChemRxiv · June 2026
+          </div>
+          <h3>
+            <a href="https://doi.org/10.26434/chemrxiv.15004452/v1"
+              >Sisyphus: A Topology-Compiled Physiologically Based Pharmacokinetic Platform with
+              Structure-Only Input and Bayesian Parameter Refinement</a
+            >
+          </h3>
+          <p>Jae Min Yoon</p>
+          <a class="out" href="https://doi.org/10.26434/chemrxiv.15004452/v1"
+            >10.26434/chemrxiv.15004452/v1<svg
+              class="icon external"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="about" class="split">
+        <h2>About me</h2>
+        <div>
+          <p>
+            I earned my BS in Pharmaceutical Sciences at Massachusetts College of Pharmacy and
+            Health Sciences before starting my MS in Bioinformatics at Northeastern University.
+          </p>
+          <p>
+            I’m interested in what happens when a model meets a cell line or a compound it hasn’t
+            seen before. That question has taken me from checking how sequencing reads become a
+            dataset to testing which predictions I can trust.
+          </p>
+          <div class="links">
+            <a class="out" href="https://www.linkedin.com/in/jae-min-yoon-b14491408"
+              >LinkedIn<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" /></svg></a
+            ><a class="out" href="https://orcid.org/0009-0008-3184-929X"
+              >ORCID<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" /></svg></a
+            ><a class="out" href="https://github.com/jam-sudo"
+              >GitHub<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#top" aria-label="JMY — Jae Min Yoon, home" class="brand"
+        ><img width="36" height="36" src="assets/mark.svg" alt="" />JMY</a
+      ><a href="#top"
+        >Back to top
+        <svg class="icon up" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>
