@@ -200,6 +200,7 @@ h1 span {
 .actions {
   gap: 26px;
   margin-top: 36px;
+  flex-wrap: wrap;
 }
 .out {
   display: inline-flex;
@@ -279,6 +280,18 @@ footer {
   gap: 14px 28px;
   flex-wrap: wrap;
   margin-top: 26px;
+}
+.actions .out,
+.contact .out {
+  min-height: 44px;
+  gap: 8px;
+  white-space: nowrap;
+}
+.contact {
+  row-gap: 0;
+}
+.contact + .links {
+  margin-top: 10px;
 }
 footer {
   height: 112px;
@@ -899,11 +912,13 @@ h5 {
 }
 @media (max-width: 405px) {
   .actions,
-  .actions .out {
+  .actions .out,
+  .contact .out {
     font-size: 13px;
   }
-  .actions {
-    gap: 13px;
+  .actions,
+  .contact {
+    column-gap: 13px;
   }
   .primary {
     padding: 12px;
@@ -922,9 +937,6 @@ h5 {
   .actions .out {
     gap: 3px;
     font-size: 12px;
-  }
-  .actions .out .external {
-    display: none;
   }
   .bar {
     grid-template-columns: 43% 1fr 50px;

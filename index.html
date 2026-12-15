@@ -59,13 +59,19 @@
               <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3v18m-7-7 7 7 7-7" /></svg
             ></a>
-            <a class="out" href="https://www.linkedin.com/in/jae-min-yoon-b14491408"
-              >LinkedIn<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 19 19 5M5 5h14v14" /></svg></a
-            ><a class="out" href="https://orcid.org/0009-0008-3184-929X"
-              >ORCID<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 19 19 5M5 5h14v14" /></svg
-            ></a>
+            <a class="out" href="mailto:yoon.jaem@northeastern.edu">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
+              Email
+            </a>
+            <a class="out" href="JaeMinYoon-CV.pdf" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6" />
+              </svg>
+              CV (PDF)
+            </a>
           </div>
         </div>
         <div class="illustration" aria-hidden="true">
@@ -163,8 +169,9 @@
             <p>
               I finished <strong>177th of 807 teams</strong> with a final score of 0.1828. P50 was
               much better at telling knockdowns apart than at identifying which genes changed
-              expression. If I repeated the challenge, I’d compare the predicted and measured gene
-              lists each time I changed the model.
+              expression. In another run, I’d track gene list overlap for each cell line alongside
+              the overall score so I could see when a model change improved one at the expense of
+              the other.
             </p>
             <div class="links">
               <a class="out" href="https://jam-sudo.github.io/vcc2026-writeup/"
@@ -209,41 +216,40 @@
                 </caption>
                 <tbody>
                   <tr>
-                    <th scope="row">Agreement across the 12 groups</th>
-                    <td>95.3–96.3%</td>
+                    <th scope="row">All 12 groups, original run</th>
+                    <td>95.80%</td>
                   </tr>
                   <tr>
-                    <th scope="row">Reference cells recovered in lane 4</th>
-                    <td>3,681 of 3,681</td>
+                    <th scope="row">Lane 4, original run</th>
+                    <td>95.95%</td>
                   </tr>
                   <tr>
-                    <th scope="row">Matching assignments in those cells</th>
-                    <td>96.0%</td>
+                    <th scope="row">Lane 4, corrected assignments at v1.1.0 defaults</th>
+                    <td>94.16%</td>
                   </tr>
                 </tbody>
               </table>
               <figcaption>
-                I used a minimum of five unique molecular identifiers (UMIs) and a 3:1 ratio between
-                the two highest guide counts. The current default is ten UMIs. I haven’t repeated
-                the comparison at that setting.
+                I found that the original rule counted some features more than once. I corrected
+                the rule and rechecked lane 4 using its archived count matrix. With the
+                updated defaults, 3,466 of 3,681 assignments matched the published calls.
               </figcaption>
             </figure>
             <h4>What the agreement rate leaves out</h4>
             <p>
-              The pipeline kept 7,132 cells in lane 4, almost twice as many as the reference table.
-              The 96.0% figure covers only the 3,681 cells in that table. I had no published calls
-              to check for the extra cells.
+              I checked that the original lane 4 output had the same SHA-256 checksum across local
+              Docker and two SLURM runs. That told me I could reproduce the file. But across all
+              12 groups, 31,036 of the 104,551 cells I exported had no published call to check.
             </p>
             <p>
-              I also compared the same lane’s output across local Docker, a single SLURM job with
-              Singularity and a 12-sample SLURM run. All three files had the same SHA-256 checksum.
-              The pooled run produced 104,551 cells, which I could load directly into ALIVE.
+              I checked how much those extra cells changed the input to ALIVE. Including them
+              raised the number of targets that met its cell count requirement from 206 to 455.
             </p>
             <div class="links">
               <a class="out" href="https://github.com/jam-sudo/NGSpipeline"
                 >Pipeline code<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 19 19 5M5 5h14v14" /></svg></a
-              ><a class="out" href="https://github.com/jam-sudo/NGSpipeline#validation"
+              ><a class="out" href="https://github.com/jam-sudo/NGSpipeline/blob/master/docs/validation.md"
                 >Validation records<svg
                   class="icon external"
                   viewBox="0 0 24 24"
@@ -312,15 +318,21 @@
             <h4>Cell count changed the interpretation</h4>
             <p>
               Targets with fewer cells tended to have larger measured responses. Sampling noise
-              alone can inflate this measure. For the 6,457 targets with measurable knockdown, I
-              adjusted for cell count, baseline expression and knockdown strength. The partial
-              correlation was −0.358 (95% CI −0.378 to −0.337). A separate, post hoc noise
+              alone can inflate this measure. For the 6,457 targets with measurable knockdown,
+              ρ was −0.248 before adjustment and −0.358 (95% CI −0.378 to −0.337) after I adjusted
+              for cell count, baseline expression and knockdown strength. A separate, post hoc noise
               correction gave −0.260 across 6,426 targets.
             </p>
             <p>
               I also compared the responses to the same knockdown in K562 and RPE1. I had specified
               that at least half of the shared targets should exceed the 95th percentile for random
               pairs. Only 225 of 638 targets (35.3%) cleared that cutoff.
+            </p>
+            <p>
+              I then compared responses to 10,000 pairs of different targets within each cell
+              line. The median correlation was 0.366 in RPE1
+              and 0.034 in K562, which led me to look for genes that responded across many
+              knockdowns in RPE1.
             </p>
             <div class="links">
               <a class="out" href="https://github.com/jam-sudo/perturbseq-de-depmap"
@@ -509,6 +521,11 @@
               drugs with different mechanisms. I couldn’t tell whether the association was weak or
               measurement noise hid it.
             </p>
+            <p>
+              I simulated signals of different strengths to see which ones this sample could
+              detect. In a follow-up, I’d first check whether the cell lines rank consistently
+              across plates for each drug, then test the link to dependency.
+            </p>
             <div class="links">
               <a class="out" href="https://github.com/jam-sudo/tahoe-target-dependency"
                 >Analysis code<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
@@ -569,8 +586,9 @@
               prediction to keep. That’s why I evaluated the selection rule separately.
             </p>
             <p>
-              I’m now looking at a related question in the Norman K562 CRISPRa data, where the
-              experiment can activate two genes together.
+              I’m now studying pairs of genes activated together in the Norman K562 CRISPRa data.
+              For pairs the model hasn’t seen, I’d let each rule keep the same number of
+              predictions, then compare the average error across the selected sets.
             </p>
           </div>
         </article>
@@ -641,8 +659,12 @@
             <p>
               The combined model had the lowest error here. But the paired bootstrap interval for
               its error ratio against machine learning alone included 1 (95% CI 0.816–1.047). I also
-              used this dataset repeatedly to choose between model versions. I’d need a fresh set of
-              compounds to tell whether the combination helps on new drugs.
+              used this dataset repeatedly to choose between model versions.
+            </p>
+            <p>
+              I froze the weights that combine the models. In a blinded evaluation on new compounds,
+              I’d record predictions from both approaches before looking at the measured peak
+              concentrations.
             </p>
             <div class="links">
               <a class="out" href="https://github.com/jam-sudo/Sisyphus"
@@ -697,6 +719,21 @@
             seen before. That question has taken me from checking how sequencing reads become a
             dataset to testing which predictions I can trust.
           </p>
+          <div class="links contact">
+            <a class="out" href="mailto:yoon.jaem@northeastern.edu">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
+              yoon.jaem@northeastern.edu
+            </a>
+            <a class="out" href="JaeMinYoon-CV.pdf" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6" />
+              </svg>
+              CV (PDF)
+            </a>
+          </div>
           <div class="links">
             <a class="out" href="https://www.linkedin.com/in/jae-min-yoon-b14491408"
               >LinkedIn<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
