@@ -76,8 +76,7 @@ figure {
 }
 h1,
 h2,
-h3,
-.brand {
+h3 {
   font: 450 1em/1.08 var(--serif);
   letter-spacing: -0.038em;
 }
@@ -120,7 +119,6 @@ p {
 header,
 footer,
 nav,
-.brand,
 .github-link,
 .out,
 .actions,
@@ -137,16 +135,6 @@ header {
   border-bottom: 1px solid var(--rule);
   position: relative;
   z-index: 2;
-}
-.brand {
-  font-size: 27px;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  gap: 10px;
-  font-weight: 560;
-}
-.brand img {
-  margin-top: -4px;
 }
 nav {
   margin-right: auto;
@@ -294,7 +282,7 @@ footer {
 }
 footer {
   height: 112px;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 footer a {
   gap: 9px;
@@ -820,14 +808,6 @@ h5 {
   header {
     height: 74px;
     gap: 17px;
-  }
-  .brand {
-    font-size: 24px;
-    gap: 7px;
-  }
-  .brand img {
-    width: 31px;
-    height: 31px;
   }
   .github-link {
     margin-left: auto;
