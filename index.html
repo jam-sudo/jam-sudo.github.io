@@ -11,7 +11,7 @@
     <meta property="og:title" content="Jae Min Yoon — Computational Biology" />
     <meta
       property="og:description"
-      content="Single-cell perturbation modeling, sequencing workflows and pharmacokinetics. Five research projects, with code and results."
+      content="Single-cell perturbation modeling, sequencing workflows and pharmacokinetics. Six research projects, with code and results."
     />
     <meta name="theme-color" content="#fafaf7" />
     <link rel="icon" href="assets/mark.svg" />
@@ -82,7 +82,8 @@
           <h2 id="projects-title">Project notes</h2>
           <div class="jump" role="navigation" aria-label="Jump to a project">
             <a href="#vcc">VCC 2026</a><a href="#pipeline">NGSpipeline</a
-            ><a href="#depmap">DepMap</a><a href="#alive">ALIVE</a><a href="#sisyphus">Sisyphus</a>
+            ><a href="#depmap">DepMap</a><a href="#tahoe">Tahoe-100M</a><a href="#alive">ALIVE</a
+            ><a href="#sisyphus">Sisyphus</a>
           </div>
         </div>
 
@@ -339,10 +340,199 @@
             </div>
           </div>
         </article>
+        <article id="tahoe" aria-labelledby="tahoe-title">
+          <div class="project">
+            <img loading="lazy" src="assets/tahoe.webp" alt="" width="510" height="228" />
+            <span class="eyebrow">Project 04</span>
+            <h3 id="tahoe-title">Tahoe-100M × DepMap</h3>
+            <div class="tools">Python · DuckDB · DepMap 24Q4</div>
+          </div>
+          <div class="reading">
+            <h4 class="question">
+              Do cell lines that depend more on a drug’s target respond more strongly?
+            </h4>
+            <p>
+              In my Perturb-seq analysis, I compared different gene knockdowns in one cell line.
+              Here I held the drug and dose fixed and compared cancer cell lines. I matched gene
+              expression changes in Tahoe‑100M to measures of target dependency in DepMap.
+            </p>
+            <h4>Why I stopped the preregistered analysis</h4>
+            <p>
+              I had set a minimum of 30 distinct parent compounds. Only 26 qualified, and I couldn’t
+              verify whether the published fold changes were unshrunk estimates with matching
+              standard errors. I stopped before running the planned test.
+            </p>
+            <p>
+              In a separate exploratory analysis at 0.5 µM, I had 916 observations across 25 drugs,
+              17 targets and 37 cell lines. I measured response size across 1,000 genes and adjusted
+              for cell counts and each cell line’s responses to other drugs. For each drug, I
+              compared how the cell lines ranked by target dependency and by adjusted response size.
+            </p>
+            <figure>
+              <strong>Dependency and response at 0.5 µM</strong>
+              <div class="axis">Spearman ρ within each drug</div>
+              <div class="drug-plot">
+                <div class="yaxis" aria-hidden="true">
+                  <span>0.4</span><span>0.2</span><span>0</span><span>−0.2</span><span>−0.4</span>
+                </div>
+                <svg
+                  viewBox="0 0 500 200"
+                  role="img"
+                  aria-label="Correlations for 25 drugs in ascending order. Eleven were negative and fourteen were positive. The five drugs targeting EGFR ranged from −0.320 to 0.242."
+                >
+                  <path d="M0 0H500M0 50H500M0 150H500M0 200H500" stroke="#cdd9c8" />
+                  <path d="M0 100H500" stroke="#81958b" />
+                  <g fill="#a4561d">
+                    <title>Simotinib · ρ = -0.320</title>
+                    <rect x="4" width="12" y="100.000" height="80.051" />
+                    <circle cx="10" cy="189.051" r="4.5" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Elagolix sodium · ρ = -0.208</title>
+                    <rect x="24" width="12" y="100.000" height="51.920" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Flumatinib (mesylate) · ρ = -0.205</title>
+                    <rect x="44" width="12" y="100.000" height="51.328" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>TAK-901 · ρ = -0.129</title>
+                    <rect x="64" width="12" y="100.000" height="32.175" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Topotecan (hydrochloride) · ρ = -0.126</title>
+                    <rect x="84" width="12" y="100.000" height="31.403" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Raltitrexed · ρ = -0.114</title>
+                    <rect x="104" width="12" y="100.000" height="28.443" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>AZD-8055 · ρ = -0.085</title>
+                    <rect x="124" width="12" y="100.000" height="21.278" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Tolcapone · ρ = -0.052</title>
+                    <rect x="144" width="12" y="100.000" height="12.921" />
+                  </g>
+                  <g fill="#a4561d">
+                    <title>Erlotinib · ρ = -0.036</title>
+                    <rect x="164" width="12" y="100.000" height="9.068" />
+                    <circle cx="170" cy="118.068" r="4.5" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Irinotecan · ρ = -0.022</title>
+                    <rect x="184" width="12" y="100.000" height="5.470" />
+                  </g>
+                  <g fill="#a4561d">
+                    <title>Osimertinib (mesylate) · ρ = -0.003</title>
+                    <rect x="204" width="12" y="100.000" height="0.711" />
+                    <circle cx="210" cy="109.711" r="4.5" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Relugolix · ρ = 0.015</title>
+                    <rect x="224" width="12" y="96.325" height="3.675" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Pitavastatin (Calcium) · ρ = 0.031</title>
+                    <rect x="244" width="12" y="92.227" height="7.773" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Tucatinib · ρ = 0.048</title>
+                    <rect x="264" width="12" y="87.968" height="12.032" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>9-ING-41 · ρ = 0.063</title>
+                    <rect x="284" width="12" y="84.363" height="15.637" />
+                  </g>
+                  <g fill="#a4561d">
+                    <title>Gefitinib · ρ = 0.101</title>
+                    <rect x="304" width="12" y="74.751" height="25.249" />
+                    <circle cx="310" cy="65.751" r="4.5" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Selinexor · ρ = 0.112</title>
+                    <rect x="324" width="12" y="72.084" height="27.916" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Adagrasib · ρ = 0.133</title>
+                    <rect x="344" width="12" y="66.667" height="33.333" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Vemurafenib · ρ = 0.135</title>
+                    <rect x="364" width="12" y="66.216" height="33.784" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Sapanisertib · ρ = 0.142</title>
+                    <rect x="384" width="12" y="64.616" height="35.384" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Elimusertib hydrochloride · ρ = 0.155</title>
+                    <rect x="404" width="12" y="61.356" height="38.644" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Pravastatin (sodium) · ρ = 0.166</title>
+                    <rect x="424" width="12" y="58.570" height="41.430" />
+                  </g>
+                  <g fill="#a4561d">
+                    <title>Almonertinib (hydrochloride) · ρ = 0.242</title>
+                    <rect x="444" width="12" y="39.604" height="60.396" />
+                    <circle cx="450" cy="30.604" r="4.5" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>PH-797804 · ρ = 0.285</title>
+                    <rect x="464" width="12" y="28.698" height="71.302" />
+                  </g>
+                  <g fill="#30705c">
+                    <title>Alpelisib · ρ = 0.338</title>
+                    <rect x="484" width="12" y="15.481" height="84.519" />
+                  </g>
+                </svg>
+              </div>
+              <figcaption>
+                Each bar represents one drug. The five marked with a dot all target <i>EGFR</i>, yet
+                their correlations ranged from −0.320 to 0.242. Across all 25 drugs, the median was
+                <strong>ρ = 0.031</strong> (one-sided permutation <i>p</i> = 0.268).
+              </figcaption>
+            </figure>
+            <h4>What repeated measurements showed</h4>
+            <p>
+              In a broader check of 20 repeated treatments, cell lines tended to keep their rank by
+              response size across plates (median ρ = 0.523). The patterns of individual gene
+              changes barely agreed (median <i>r</i> = 0.018).
+            </p>
+            <p>
+              Only three of the 25 drugs had repeat wells. My positive control also failed. The
+              median profile correlation was 0.211 for drugs with the same mechanism and 0.219 for
+              drugs with different mechanisms. I couldn’t tell whether the association was weak or
+              measurement noise hid it.
+            </p>
+            <div class="links">
+              <a class="out" href="https://github.com/jam-sudo/tahoe-target-dependency"
+                >Analysis code<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></a
+              ><a
+                class="out"
+                href="https://github.com/jam-sudo/tahoe-target-dependency/blob/master/PREREGISTRATION.en.md"
+                >Preregistration<svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></a
+              ><a
+                class="out"
+                href="https://github.com/jam-sudo/tahoe-target-dependency/tree/master/results/exploratory"
+                >Exploratory results<svg
+                  class="icon external"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M5 5h14v14" /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
         <article id="alive" aria-labelledby="alive-title">
           <div class="project">
             <img loading="lazy" src="assets/alive.webp" alt="" width="510" height="228" />
-            <span class="eyebrow">Project 04</span>
+            <span class="eyebrow">Project 05</span>
             <h3 id="alive-title">ALIVE</h3>
             <div class="tools">Python · Split conformal prediction</div>
           </div>
@@ -385,7 +575,7 @@
         <article id="sisyphus" aria-labelledby="sisyphus-title">
           <div class="project">
             <img loading="lazy" src="assets/sisyphus.webp" alt="" width="510" height="228" />
-            <span class="eyebrow">Project 05</span>
+            <span class="eyebrow">Project 06</span>
             <h3 id="sisyphus-title">Sisyphus</h3>
             <div class="tools">Python · Pharmacokinetics · ODEs</div>
           </div>
